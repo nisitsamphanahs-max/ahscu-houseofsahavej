@@ -1,0 +1,762 @@
+﻿<!DOCTYPE html><html lang="th"><head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House of SAHAVEJ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Noto+Serif+Thai:wght@300;400;600&family=Sarabun:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #FAF6F0; 
+      color: #334155;
+    }
+    .font-serif-lux { font-family: 'Cinzel', 'Noto Serif Thai', serif; }
+    .font-title-lux { font-family: 'Cinzel Decorative', 'Noto Serif Thai', serif; }
+    .font-system { font-family: 'Space Mono', 'Sarabun', monospace; }
+    .glam-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(226, 218, 204, 0.6);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 60px -15px rgba(30, 27, 75, 0.08);
+    }
+    .option-btn { transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
+    .option-btn:hover {
+      background-color: #F5F3FF;
+      border-color: #DDD6FE;
+      color: #6D28D9;
+      transform: scale(1.01);
+    }
+    .fade-out {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .fade-in {
+      animation: fadeInEffect 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+    @keyframes fadeInEffect {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-active {
+      border-bottom: 2px solid #4F46E5;
+      color: #4F46E5;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-system select-none overflow-x-hidden">
+
+  <button onclick="toggleSidebar()" class="fixed top-5 left-5 z-50 p-2.5 rounded-xl bg-indigo-950/10 hover:bg-indigo-950/20 text-indigo-950 transition-all">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </svg>
+  </button>
+
+  <div id="sidebarMenu" class="fixed inset-y-0 left-0 w-72 bg-indigo-950 text-purple-100 z-50 transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col justify-between p-6">
+    <div>
+      <div class="flex justify-between items-center pb-8 border-b border-purple-900/40">
+        <span class="font-serif-lux tracking-widest text-white text-lg font-bold">MENU</span>
+        <button onclick="toggleSidebar()" class="p-1 hover:text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mt-8 space-y-2">
+        <button onclick="navigateTo('home')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-purple-900/40 transition text-sm tracking-wider flex items-center gap-3">🏠 HOME</button>
+        <div class="pt-4 text-[10px] uppercase tracking-[0.2em] text-purple-400/60 px-4 font-bold">LOGIN HOUSE</div>
+        <button onclick="navigateTo('house-login', 'Spring')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-purple-900/40 transition text-sm tracking-wider flex items-center gap-3">🌸 HOUSE Spring</button>
+        <button onclick="navigateTo('house-login', 'Summer')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-purple-900/40 transition text-sm tracking-wider flex items-center gap-3">☀️ HOUSE Summer</button>
+        <button onclick="navigateTo('house-login', 'Autumn')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-purple-900/40 transition text-sm tracking-wider flex items-center gap-3">🍁 HOUSE Autumn</button>
+        <button onclick="navigateTo('house-login', 'Winter')" class="w-full text-left px-4 py-3 rounded-xl hover:bg-purple-900/40 transition text-sm tracking-wider flex items-center gap-3">❄️ HOUSE Winter</button>
+      </nav>
+    </div>
+    <div class="text-[10px] text-purple-300/30 text-center tracking-wider border-t border-purple-900/40 pt-4">
+      Allied Health Sciences STUDENT UNION
+    </div>
+  </div>
+  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-40 hidden transition-opacity opacity-0"></div>
+
+  <div id="splashPage" onclick="transitionToEntry()" class="fixed inset-0 bg-[#1E1B4B] text-[#FAF6F0] flex flex-col justify-between items-center py-20 px-4 cursor-pointer z-40 transition-all duration-700">
+    <div class="my-auto text-center space-y-6">
+      <div class="w-16 h-16 bg-purple-500/10 border border-purple-400/30 rounded-full flex items-center justify-center shadow-inner overflow-hidden animate-pulse" style="margin: 0 auto 16px auto; padding: 4px;">   
+        <img src="https://lh3.googleusercontent.com/d/1zhGRHQmKVarGtjzdqGK_nXoL7QgrghJs" alt="House Logo" class="w-full h-full object-contain rounded-full">
+      </div>
+      <h1 class="font-serif-lux text-4xl md:text-5xl font-light tracking-[0.25em] text-white">HOUSE OF SAHAVEJ</h1>
+      <p class="text-sm tracking-[0.4em] text-purple-200/70 font-light uppercase">ระบบคัดเลือก House</p>
+      <div class="pt-12 text-xs tracking-widest text-purple-400/60 animate-bounce">แตะหน้าจอเพื่อเริ่มต้น</div>
+    </div>
+    <div class="text-center text-[11px] text-purple-300/40 tracking-wider">
+      <div class="font-medium">สโมสรนิสิตคณะสหเวชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</div>
+      <div class="text-[9px] mt-0.5 uppercase tracking-widest">Faculty of Allied Health Sciences Student Union</div>
+    </div>
+  </div>
+
+  <main class="flex-grow flex items-center justify-center px-4 py-24">
+    <div class="w-full max-w-lg">
+
+      <div id="entryPage" class="hidden space-y-10 text-center">
+        <div class="space-y-4 py-6">
+          <h2 class="font-title-lux text-5xl sm:text-6xl font-light tracking-[0.1em] text-slate-800 leading-tight">คุณคือใคร</h2>
+          <h2 class="font-serif-lux text-3xl sm:text-4xl font-normal tracking-wide text-purple-950/90 leading-tight">ในสถานการณ์ต่างๆ?</h2>
+          <div class="w-16 h-[1.5px] bg-purple-600/50 mx-auto my-4"></div>
+          <p class="text-xs uppercase tracking-[0.34em] text-purple-600 font-bold block pt-1">แบบทดสอบคัดเลือกเข้า HOUSE</p>
+        </div>
+        <div class="glam-card rounded-[2rem] p-8 text-left space-y-6">
+          <div>
+            <label for="studentId" class="block text-xs uppercase tracking-widest text-slate-400 mb-3 font-semibold">กรอกรหัสนิสิต 10 ตัว</label>
+            <input type="text" id="studentId" placeholder="ตัวอย่างเช่น 67xxxxxx37" autocomplete="off" maxlength="10" inputmode="numeric" class="w-full bg-[#FAF6F0]/50 border border-slate-200 rounded-2xl px-4 py-4 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-purple-500 focus:bg-white transition text-center tracking-widest text-lg font-medium">
+          </div>
+          <div id="entryError" class="hidden text-xs text-rose-600 text-center bg-rose-50 border border-rose-100 py-3 rounded-2xl font-medium"></div>
+          <button onclick="startAssessment()" id="beginBtn" class="w-full bg-indigo-950 hover:bg-purple-900 text-white font-medium py-4 rounded-2xl transition duration-300 text-xs uppercase tracking-[0.2em] shadow-lg">
+            เริ่มการประเมิน
+          </button>
+        </div>
+      </div>
+
+      <div id="houseLoginPage" class="hidden space-y-10 text-center">
+        <div class="space-y-3 py-4">
+          <span class="text-[10px] tracking-widest text-indigo-700 border border-indigo-200 bg-indigo-50 px-4 py-1 rounded-full font-bold uppercase">MEMBER PORTAL</span>
+          <h2 class="font-serif-lux text-4xl font-bold tracking-widest text-slate-800 pt-2">HOUSE <span id="targetHouseTitle">Summer</span></h2>
+          <p class="text-xs text-slate-400 tracking-wider">กรอกรหัสนิสิตเพื่อยืนยันสิทธิ์เข้าชมข้อมูลภายในบ้าน</p>
+        </div>
+        <div class="glam-card rounded-[2rem] p-8 text-left space-y-6">
+          <div>
+            <label for="houseStudentId" class="block text-xs uppercase tracking-widest text-slate-400 mb-3 font-semibold">รหัสนิสิตเฉพาะสมาชิกประจำบ้าน</label>
+            <input type="text" id="houseStudentId" placeholder="กรอกรหัสนิสิต 10 หลัก" autocomplete="off" maxlength="10" inputmode="numeric" class="w-full bg-[#FAF6F0]/50 border border-slate-200 rounded-2xl px-4 py-4 text-slate-800 text-center tracking-widest text-lg font-medium focus:outline-none focus:border-indigo-500 focus:bg-white transition">
+          </div>
+          <div id="houseLoginError" class="hidden text-xs text-rose-600 text-center bg-rose-50 border border-rose-100 py-3 rounded-2xl font-medium"></div>
+          <button onclick="verifyHouseLogin()" id="houseLoginBtn" class="w-full bg-indigo-950 hover:bg-indigo-900 text-white font-medium py-4 rounded-2xl transition text-xs uppercase tracking-[0.2em]">
+            ตรวจสอบสิทธิ์และเข้าสู่บ้าน
+          </button>
+        </div>
+      </div>
+
+      <div id="quizPage" class="hidden space-y-6">
+        <div class="flex justify-between items-center text-xs tracking-wider text-slate-400">
+          <span id="questionHeader" class="font-bold text-purple-800">คำถามที่ 01 / 10</span>
+          <span id="systemMicroMsg" class="text-slate-400 transition-opacity duration-300 text-[11px]">กำลังวิเคราะห์รูปแบบคำตอบ…</span>
+        </div>
+        <div class="glam-card rounded-[2rem] p-8 space-y-6">
+          <p id="questionIntro" class="text-xs text-purple-500/70 italic font-medium">ตอบตามความรู้สึกแรก อย่าคิดซ้ำ</p>
+          <h3 id="questionText" class="text-base font-semibold text-slate-800 leading-relaxed">คำถาม...</h3>
+          <div id="optionsContainer" class="space-y-3.5"></div>
+          <div class="space-y-3 pt-4 border-t border-slate-100">
+            <div class="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+              <div id="quizProgress" class="bg-gradient-to-r from-purple-500 to-indigo-600 h-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+            <div class="flex justify-between items-center text-[11px] text-slate-400">
+              <span id="progressLabel">กำลังประมวลผลคำตอบ…</span>
+              <button id="nextBtn" disabled class="text-purple-400 font-semibold cursor-not-allowed">รอการตอบกลับ…</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="loadingPage" class="hidden text-center space-y-8">
+        <div class="space-y-3">
+          <div class="w-10 h-10 border-2 border-purple-100 border-t-purple-600 rounded-full mx-auto animate-spin mb-4"></div>
+          <h2 id="mainLoadingText" class="text-lg font-bold tracking-wider text-slate-800">กำลังประมวลผลข้อมูลเอกลักษณ์...</h2>
+          <p id="subLoadingText" class="text-xs text-purple-600/70 tracking-wider">กำลังตรวจสอบความถูกต้องบัญชี...</p>
+        </div>
+        <div class="glam-card rounded-2xl p-6 space-y-4 max-w-sm mx-auto shadow-sm">
+          <div class="text-purple-700 font-mono tracking-widest text-sm font-bold" id="progressBarState">[░░░░░░░░░░░░░░] 0%</div>
+          <div class="space-y-1.5 text-xs text-slate-500">
+            <p id="systemLine1">กำลังเรียกดูโครงสร้างสังกัดระบบคลาวด์...</p>
+            <p id="systemLine2" class="text-purple-600 font-medium opacity-0">กำลังจัดเตรียมพื้นที่ข้อมูลผลลัพธ์…</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultPage" class="hidden space-y-6">
+        
+        <div class="text-center space-y-4">
+          <span class="text-[10px] tracking-widest text-purple-600 border border-purple-200 bg-purple-50 px-5 py-1 rounded-full font-semibold uppercase shadow-sm">การจัดกลุ่มเสร็จสมบูรณ์</span>
+          
+          <div class="glam-card rounded-[1.5rem] py-5 px-6 sm:px-8 text-sm text-slate-500 bg-white/40 border border-slate-200/50 text-left sm:text-center space-y-1 w-full shadow-sm">
+            <div class="space-y-1.5 text-center">
+              <div>ชื่อ-นามสกุล: <span id="resName" class="text-slate-800 font-bold text"></span></div>
+              <div class="font-mono">รหัสนิสิต: <span id="resStudentId" class="text-slate-800 font-bold"></span></div>
+              <div>สาขาวิชา: <span id="resMajor" class="text-slate-800 font-medium"></span></div>
+              <div class="flex items-center justify-center gap-2 pt-1 text-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse"></span>
+                <span>สถานะ:</span>
+                <span class="text-purple-700 font-bold bg-purple-50 px-2 py-0.5 rounded-md border border-purple-100">จัดกลุ่มแล้ว</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between border-b border-slate-200 text-xs text-slate-400 font-medium tracking-wider">
+          <button onclick="switchTab('personal')" id="tab-personal" class="pb-3 px-1 tab-active transition-all">ผลลัพธ์</button>
+          <button onclick="switchTab('house')" id="tab-house" class="pb-3 px-1 transition-all">ข้อมูลบ้าน</button>
+          <button onclick="switchTab('leader')" id="tab-leader" class="pb-3 px-1 transition-all">หัวหน้าบ้าน</button>
+          <button onclick="switchTab('qrcode')" id="tab-qrcode" class="pb-3 px-1 transition-all">QR Code กลุ่ม</button>
+        </div>
+
+        <div id="content-personal" class="space-y-6">
+  
+  <div id="capture-area" class="glam-card rounded-[2.5rem] p-8 space-y-6 shadow-xl border-t-4 border-t-purple-600 bg-white">
+    
+               <div id="houseIconContainer" class="w-32 h-32 mx-auto flex items-center justify-center overflow-hidden mb-2">
+              <img id="logo-Spring" src="https://lh3.googleusercontent.com/d/1wQeMjd_KJWYptKWKbJwJ-FHcjU_c5XkM" alt="Spring Logo" class="hidden w-full h-full object-contain drop-shadow-lg">
+              <img id="logo-Summer" src="https://lh3.googleusercontent.com/d/15C4IKBu51IRPh2yAlJCCOxAohgbseoBY" alt="Summer Logo" class="hidden w-full h-full object-contain drop-shadow-lg">
+              <img id="logo-Autumn" src="https://lh3.googleusercontent.com/d/1lLcLOsjdJcpXuOrU9SF5fIvA_8ltzXtE" alt="Autumn Logo" class="hidden w-full h-full object-contain drop-shadow-lg">
+              <img id="logo-Winter" src="https://lh3.googleusercontent.com/d/1PFsdcu7mlvOGaa4xHIurVpO-RaxM2eOE" alt="Winter Logo" class="hidden w-full h-full object-contain drop-shadow-lg">
+            </div>
+    
+    <div class="text-center space-y-0.5">
+      <h2 id="resHouse" class="font-serif-lux text-5xl font-normal tracking-widest text-slate-800">Summer</h2>
+      <p id="resSubHouse" class="text-xs font-bold text-purple-600 font-mono">-</p>
+    </div>
+
+    <div class="w-full h-[1px] bg-slate-100 my-2"></div>
+
+    <div class="space-y-4 text-center">
+      <h4 id="resanimalTitle" class="text-base font-bold text-slate-800 tracking-wide">-</h4>
+      <p id="resQuote" class="text-xs text-purple-800 font-bold italic">"-"</p>
+      
+      <p id="tabHouseDescription" class="text-xs text-slate-500 leading-relaxed text-left bg-slate-50/70 p-4 rounded-2xl border border-slate-100/70">-</p>
+      
+      <p id="resanimalDesc" class="text-xs text-slate-500 leading-relaxed text-left bg-purple-50/30 p-4 rounded-2xl border border-purple-100/30">-</p>
+    </div>
+
+    <div class="text-center pt-2">
+      <p class="text-[9px] text-slate-400 font-medium tracking-widest uppercase">#HOUSEOFSAHAVEJ2026</p>
+    </div>
+  </div>
+
+</div>
+
+        <div id="content-house" class="hidden glam-card rounded-[2.5rem] p-8 space-y-4 shadow-xl border-t-4 border-t-purple-600">
+  <h3 class="text-base font-bold text-slate-800 font-serif-lux border-b pb-2 tracking-wider text-left">✨ About the House</h3>
+  
+  <div class="flex flex-col items-center space-y-3 pt-2 pb-2">
+    <div class="w-24 h-24 flex items-center justify-center overflow-hidden">
+      <img id="info-logo-Spring" src="https://lh3.googleusercontent.com/d/1wQeMjd_KJWYptKWKbJwJ-FHcjU_c5XkM" alt="Spring Logo" class="hidden w-full h-full object-contain drop-shadow-md">
+      <img id="info-logo-Summer" src="https://lh3.googleusercontent.com/d/15C4IKBu51IRPh2yAlJCCOxAohgbseoBY" alt="Summer Logo" class="hidden w-full h-full object-contain drop-shadow-md">
+      <img id="info-logo-Autumn" src="https://lh3.googleusercontent.com/d/1lLcLOsjdJcpXuOrU9SF5fIvA_8ltzXtE" alt="Autumn Logo" class="hidden w-full h-full object-contain drop-shadow-md">
+      <img id="info-logo-Winter" src="https://lh3.googleusercontent.com/d/1PFsdcu7mlvOGaa4xHIurVpO-RaxM2eOE" alt="Winter Logo" class="hidden w-full h-full object-contain drop-shadow-md">
+    </div>
+
+    <div class="text-center space-y-1">
+      <h4 id="infoHouseName" class="font-serif-lux text-3xl font-bold tracking-wide text-slate-800">-</h4>
+        <a id="infoHouseIGLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 px-3 py-1 bg-pink-50 text-pink-600 hover:bg-pink-100 transition-colors rounded-full text-xs font-semibold cursor-pointer shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        <span id="infoHouseIG">house-.ahscu</span>
+        </a>
+      </div>
+  </div>
+    <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-100/50 text-left space-y-2">
+    <span class="text-[11px] font-bold text-purple-800 uppercase tracking-widest block">🏠Sub Houses</span>
+    <div id="infoSubHousesContainer" class="flex flex-wrap gap-2 pt-1">
+      </div>
+  </div>
+       <p id="tabHouseDescriptionInfo" class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">-</p>
+       <p id="infoanimalDesc" class="text-xs text-slate-500 leading-relaxed text-left bg-purple-50/30 p-4 rounded-2xl border border-purple-100/30">-</p>
+      </div>
+      </div>
+        <div id="content-leader" class="hidden glam-card rounded-[2.5rem] p-8 space-y-6 shadow-xl border-t-4 border-t-purple-600 text-center">
+          <h3 class="text-base font-bold text-slate-800 font-serif-lux border-b pb-2 text-left tracking-wider">👑 Head House</h3>
+          <div class="w-40 h-40 rounded-full mx-auto border-4 border-indigo-50 bg-slate-200 overflow-hidden flex items-center justify-center shadow-md">
+    
+    <img id="leader-Spring" src="https://lh3.googleusercontent.com/d/1wmQ9yCxe7Ry9iocf3qzEPB3mEOiM1ptb" 
+         alt="Spring leader" class="hidden w-full h-full object-cover">
+             
+    <img id="leader-Summer" src="https://lh3.googleusercontent.com/d/1ByMIj3sf3Ak5-W6iel39jrfMbK5mo_1O" 
+         alt="Summer leader" class="hidden w-full h-full object-cover">
+             
+    <img id="leader-Autumn" src="https://lh3.googleusercontent.com/d/1aS-nB7YTbbOVCYQzimPuxmMbG2x_bl-o" 
+         alt="Autumn leader" class="hidden w-full h-full object-cover">
+             
+    <img id="leader-Winter" src="https://lh3.googleusercontent.com/d/1rjy3K7j_USXF7x9hJfrPxd7GH_CjfO3o" 
+         alt="Winter leader" class="hidden w-full h-full object-cover">
+         
+</div>
+
+          <div class="space-y-1">
+            <p id="tabLeaderName" class="text-sm font-bold text-slate-800">-</p>
+            <p id="tabLeaderHouseDisplay" class="text-[11px] text-indigo-600 font-semibold uppercase tracking-widest">House </p>
+          </div>
+          <p id="tabLeaderWelcome" class="text-[11px] text-slate-400 italic bg-slate-50 py-3 px-4 rounded-xl"></p>
+        </div>
+
+        <div id="content-qrcode" class="hidden glam-card rounded-[2.5rem] p-8 space-y-6 shadow-xl border-t-4 border-t-purple-600 text-center">
+          <h3 class="text-base font-bold text-slate-800 font-serif-lux border-b pb-2 text-left tracking-wider">💬 ช่องทางเข้ากลุ่มของ House</h3>
+          <p class="text-xs text-slate-500">โปรดสแกนหรือคลิก QR Code นี้เพื่อเข้าร่วม OpenChat ประจำบ้านของคุณ</p>
+    
+    <div class="w-full h-full bg-slate-100 mx-auto rounded-2xl border border-slate-300 p-2 flex flex-col items-center justify-center shadow-inner overflow-hidden">
+      <a href="https://line.me/ti/g2/Ps3uvPXMyr91TQ5de12KV5MlLfLtF4MYNqn_5w?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer">
+             <img id="qr-Spring" src="https://lh3.googleusercontent.com/d/1K7DJNz41KN1hUbiA2T6kfDimTbthLkEV" alt="Spring QR Code" class="hidden w-full h-full object-contain">
+      </a>  
+      <a href="https://line.me/ti/g2/718-Pv3vELXIt-CZY7kxnaoktxlhtBGwE950Ig?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer">
+             <img id="qr-Summer" src="https://lh3.googleusercontent.com/d/1ef-Wd7cEKi8NGDFlyhYE8j8aSlOOLUmd" alt="Summer QR Code" class="hidden w-full h-full object-contain">
+      </a>
+        <a href="https://line.me/ti/g2/W1rGwEO_LZmum0Iis43-TQ8iKud6wRUxgVKyNw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer">     
+             <img id="qr-Autumn" src="https://lh3.googleusercontent.com/d/1wrpZAddYL-_ZZ5-lBkcTQK-_f_UW3ayd" alt="Autumn QR Code" class="hidden w-full h-full object-contain">
+        </a>
+              <a href="https://line.me/ti/g2/ulTxB0Su1Dm8WdJAMCKqmBkMfIlKpJmV_aPWhw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener noreferrer"> 
+             <img id="qr-Winter" src="https://lh3.googleusercontent.com/d/1N8yolcKNReINgzByAIo7GQZ7mGK9LuUL" alt="Winter QR Code" class="hidden w-full h-full object-contain">
+              </a>
+    </div>
+          <div class="text-xs font-semibold text-emerald-600 bg-emerald-50 py-2 rounded-xl border border-emerald-100">
+            🔒 รหัสเข้ากลุ่ม: 3737
+          </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200/50 bg-white/40 backdrop-blur-md py-6 text-center text-slate-400 tracking-wider text-[11px] w-full mt-auto">
+    <div class="font-semibold text-slate-500">สโมสรนิสิตคณะสหเวชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย</div>
+    <div class="text-[9px] text-slate-400 mt-0.5 uppercase tracking-widest">Faculty of Allied Health Sciences Student Union, Chulalongkorn University</div>
+  </footer>
+
+  <script>
+    const webAppUrl = "https://script.google.com/macros/s/AKfycbymOnowP7ZpZENPNGO5YhKa1CmHcwNU31Jb57GzllZ0FEDRqH_75rjcHw-V-12pGp0/exec";
+    const quizData = [
+      { q: "เมื่อคุณก้าวเข้าไปในสถานที่ที่ไม่คุ้นเคย สิ่งแรกที่สะดุตตาคุณคืออะไร?", a: ["ข้อมูล การจัดวาง สิ่งของ หรือความเป็นระเบียบของที่นั่น", "ผู้คน หน้าตา และปฏิสัมพันธ์ของคนที่อยู่รอบๆ", "พลังงาน บรรยากาศ หรือมวลความรู้สึกโดยรวมของห้อง", "สิ่งที่คุณสามารถเดินไปเล่น ไปจับ หรือลงมือทำได้เลย"] },
+      { q: "เวลาต้องเริ่มโปรเจกต์หรือทำอะไรใหม่ๆ สไตล์ของคุณคือ…", a: ["หาข้อมูล วางโครงสร้าง และกางแผนงานออกมาก่อน", "ชวนเพื่อน หาแนวร่วม หรือทักไปคุยกับทีมก่อนเลย", "นั่งนิ่งๆ เช็กความพร้อมและความรู้สึกของตัวเองก่อนเริ่ม", "ลุยเลย! ทำไปก่อน เดี๋ยวหน้างานบอกเองว่าต้องปรับยังไง"] },
+      { q: "เวลาอยู่ในกลุ่มเพื่อนหรือเพื่อนร่วมงาน คุณมักจะรับบทเป็น…", a: ["คนคอยดึงสติ มองภาพรวม และสรุปทิศทาง", "คนสร้างเสียงหัวเราะ คอยเชื่อมทุกคนเข้าด้วยกัน", "ผู้รับฟังที่ดี คอยสังเกตและซัพพอร์ตความรู้สึกคนอื่น", "คนขับเคลื่อน คอยกระตุ้นให้ทุกคนขยับและลงมือทำ"] },
+      { q: "เมื่อมี \"ปัญหาด่วน\" วิ่งเข้ามาชน คุณมักจะรับมืออย่างไรเป็นอย่างแรก?", a: ["ถอยออกมาหนึ่งก้าว เพื่อคิดวิเคราะห์หาต้นตอของปัญหา", "ทักหาคนอื่นทันทีเพื่อปรึกษา แลกเปลี่ยน หรือขอความเห็น", "หยุดนิ่งเพื่อจัดการกับความเครียดหรืออารมณ์ของตัวเองก่อน", "พุ่งชนปัญหาและลงมือแก้ไขสถานการณ์เฉพาะหน้าทันที"] },
+      { q: "คุณค่าหรือสิ่งที่คุณให้ความสำคัญที่สุดในชีวิต/การทำงานคือ…", a: ["ความถูกต้อง ระบบระเบียบ และความชัดเจน", "มิตรภาพ ความอบอุ่น และการยอมรับจากคนรอบข้าง", "ความหมายที่ลึกซึ้ง ความซื่อสัตย์ต่อความรู้สึก และความสบายใจ", "ความสำเร็จ ผลลัพธ์ที่จับต้องได้ และความก้าวหน้า"] },
+      { q: "ถ้าอยู่ๆ ทริปหรือแผนงานที่แพลนไว้ \"ล่มกะทันหัน\" คุณจะ…", a: ["เปิดตาราง หาทางเลือกสำรอง (Plan B) มาทดแทนทันที", "หันไปถามความเห็นคนอื่นว่า \"เอาไงกันต่อดี?\"", "ขอเวลาเซ็งแป๊บหนึ่ง เพื่อปรับอารมณ์ก่อนเริ่มใหม่", "ช่างมัน! ไปทำอย่างอื่นที่สนุกหรือน่าสนใจแทนเลย"] },
+      { q: "ไลฟ์สไตล์ สิ่งของ หรือคอนเทนต์แบบไหนที่ดึงดูดใจคุณได้มากที่สุด?", a: ["สิ่งที่ท้าทายสมอง งานวิจัย วางกลยุทธ์ หรือบอร์ดเกมซับซ้อน", "กิจกรรมกลุ่ม ปาร์ตี้ คอนเสิร์ต หรือคอนเทนต์เกี่ยวกับผู้คน", "งานศิลปะ ปรัชญา ธรรมชาติ หรือพื้นที่ฮีลใจเงียบๆ", "กีฬาผาดโผน การท่องเที่ยวแบบลุยๆ หรือกิจกรรมที่ได้ใช้พลังงาน"] },
+      { q: "สไตล์การสื่อสารของคุณเวลาคุยกับคนอื่นเป็นแบบไหน?", a: ["พูดจามีเหตุผล มีหลักการ มีข้อมูลอ้างอิงชัดเจน", "พูดจาประนีประนอม ใช้คำซอฟต์ๆ เพราะแคร์คนฟัง", "พูดจากลั่นกรองจากความรู้สึก เน้นความหมายและความเข้าใจลึกๆ", "พูดตรงประเด็น ไม่อ้อมค้อม กระชับและเน้นผลลัพธ์"] },
+      { q: "ถ้าต้องเปรียบตัวเองเป็น \"สภาพอากาศ\" คุณคิดว่าตอนนี้คุณเป็นแบบไหน?", a: ["ฟ้าโปร่ง อากาศนิ่งๆ เย็นสบาย มองเห็นทางข้างหน้าชัดเจน", "แดดร่มลมตก อบอุ่น เหมาะกับการนั่งล้อมวงคุยกัน", "สายหมอกจางๆ ลึกลับ อ่อนโยน มีมิติน่าค้นหา", "พายุฤดูร้อน เคลื่อนที่เร็ว ทรงพลัง และพร้อมลุยทุกพื้นที่"] },
+      { q: "นิยามสั้นๆ ที่บอกความเป็น \"ตัวคุณในเวอร์ชันปัจจุบัน\" ได้ดีที่สุดคือ…", a: ["\"มีเหตุผล มีหลักการ และพึ่งพาได้\"", "\"เข้าถึงง่าย รักพวกพ้อง และพร้อมซัพพอร์ต\"", "\"รักสันโดษ มีโลกส่วนตัว และอินกับความรู้สึก\"", "\"กล้าชน ชอบความท้าทาย และรักความก้าวหน้า\""] }
+    ];
+
+        const houseDetails = {
+      "Spring": {
+        title: "นักปราชญ์แห่งตรรกะและเหตุผล",
+        quote: "“การเติบโตที่ยั่งยืน ย่อมมาจากรากฐานที่ถูกจัดวางอย่างเป็นระบบและชัดเจน”",
+        personality: `ดั่งฤดูใบไม้ผลิที่พืชพรรณเริ่มผลิบานอย่างมีระเบียบ คุณคือตัวแทนของ "ความชัดเจนและเหตุผล" คุณชอบวางโครงสร้างและมองภาพรวมก่อนเสมอ เมื่อเจอปัญหา คุณจะถอยออกมาหนึ่งก้าวเพื่อคิดวิเคราะห์อย่างมีสติ ในกลุ่มเพื่อน คุณคือเสาหลักที่พึ่งพาได้มากที่สุด เพราะคุณใช้ข้อมูลและความถูกต้องนำทาง มากกว่าอารมณ์ชั่ววูบ`,
+        animal: "กระต่าย (Rabbit) สัตว์ตัวน้อยที่ปราดเปรียวและระแวดระวังภัยอยู่เสมอ สะท้อนถึงจิตวิญญาณแห่งความตื่นตัว ความรอบคอบ และการเตรียมพร้อมรับมือกับทุกสถานการณ์อย่างชาญฉลาดและรวดเร็ว",
+        leader: "ใบเฟิร์น สาขากายภาพบำบัด คณะสหเวชศาสตร์ ชั้นปีที่ 3",
+        welcomeMessage: `“When blossoms bloom, so do hearts.
+When gentle winds whisper, hope awakens.
+And where spring begins, a new story unfolds.”
+
+ยินดีต้อนรับสู่ House Spring 🌸
+
+ฤดูกาลที่ดอกไม้ผลิบานพร้อมกับความฝัน เสียงหัวเราะ และการเริ่มต้นครั้งใหม่ ที่ซึ่งทุกย่างก้าวจะถูกแต่งแต้มด้วยสีสันของความหวัง และทุกช่วงเวลาจะอบอวลไปด้วยกลิ่นความรัก
+บ้านหลังนี้หวังว่าจะเป็นสถานที่ที่ทำให้ชวนนึกถึงกลีบดอกไม้ที่ปลิวไหวในสายลม ทุ่งหญ้าที่โอบรับทุกการเติบโต และความสุขเล็ก ๆ ที่ผลิบานอย่างเงียบงามในหัวใจ ขอให้สายลมแห่งฤดูใบไม้ผลินำทางครั้งใหม่นี้ให้เต็มไปด้วยรอยยิ้ม มิตรภาพ และความทรงจำอันงดงามที่จะเบ่งบานไปด้วยกัน
+
+🌷 Welcome home, where every flower tells a story, and every heart finds a place to bloom.`
+      },
+      "Summer": {
+        title: "ศูนย์รวมพลังแห่งมิตรภาพ",
+        quote: "“ความอบอุ่นของแสงแดด ไม่ต่างอะไรกับรอยยิ้มและมิตรภาพที่หลอมรวมเราไว้ด้วยกัน”",
+        personality: `ดั่งแสงแดดในฤดูร้อนที่มอบพลังงานและชีวิตชีวา คุณคือ "ศูนย์รวมจิตใจและมิตรภาพ" ของกลุ่ม คุณให้ความสำคัญกับผู้คน การประนีประนอม และการอยู่ร่วมกันอย่างมีความสุข สไตล์ของคุณคือการเปิดรับความคิดเห็น สร้างเสียงหัวเราะ และพร้อมเป็นพื้นที่ที่สบายใจที่สุดให้ทุกคนที่อยู่ใกล้`,
+        animal: "ฟลามิงโก (Flamingo) นกที่สง่างามและมักอยู่รวมกันเป็นฝูงใหญ่ สัญลักษณ์แห่งการเข้าสังคม ความโดดเด่น และพลังงานบวกที่ส่งต่อถึงกัน สะท้อนถึงความรักสนุกและการเปล่งประกายเมื่อได้อยู่ร่วมกับผู้อื่น",
+        leader: "พัชร สาขาโภชนาการและการกำหนดอาหาร คณะสหเวชศาสตร์ ชั้นปีที่ 3",
+        welcomeMessage: `“Walk in with confidence. Shine like a flamingo. Welcome to House Summer. 🦩✨”
+
+ยินดีต้อนรับทุกคนเข้าสู่ “ House Summer ” ถ้าคิดถึงฤดูร้อนจะคิดถึงอะไรกัน คงหนีไปพ้นอากาศอุ่นๆ ไอแดด ผิวน้ำทะเลที่กระสบแสงระยิบระยับ กลื่นคลื่น หาดทรายขาวปกคลุมทั่วชายหาด และการเที่ยวพักผ่อน นี่คือที่แห่งความสุข ความรัก ความสงบ และการพักผ่อน ให้ทุกคนทำตัวให้สบาย ๆ เป็นตัวของตัวเองได้เลย รอพบกับกิจกรรมสนุกๆ ในอีกไม่ช้า เพราะเราคือทีม เพราะเราคือครอบครัว
+
+We love peace 
+We chase sunshine 
+We shine together 
+We are Summer.☀️
+
+แม่บ้าน Summer 👙`
+      },
+      "Autumn": {
+        title: "จิตวิญญาณแห่งความรู้สึก",
+        quote: "“ในความสงบของการผลัดใบ เราจะได้ยินเสียงสะท้อนจากส่วนลึกของหัวใจชัดเจนที่สุด”",
+        personality: `ดั่งสายหมอกจางๆ ในฤดูใบไม้ร่วงที่ดูลึกลับแต่อ่อนโยน คุณคือตัวแทนของ "ความรู้สึกและความหมายที่ลึกซึ้ง" คุณมีสัญชาตญาณที่แม่นยำและซื่อสัตย์ต่อความรู้สึกตัวเอง เมื่อมีปัญหาหรือการเปลี่ยนแปลง คุณจะหยุดนิ่งเพื่อจัดการกับโลกภายในก่อนเสมอ คุณเป็นผู้รับฟังที่ยอดเยี่ยมที่เข้าใจความรู้สึกผู้อื่นโดยไม่ต้องใช้คำพูดมากมาย`,
+        animal: "ชิปมังก์ (Chipmunk) นักสะสมตัวน้อยที่ละเอียดอ่อนและรู้จักการเตรียมพร้อม สะท้อนถึงความใส่ใจในรายละเอียดเล็กๆ น้อยๆ การดูแลรักษาความรู้สึก และความอบอุ่นที่ซ่อนอยู่ในพื้นที่ปลอดภัยของตัวเอง",
+        leader: "บัว สาขาโภชนาการและการกำหนดอาหาร คณะสหเวชศาสตร์ ชั้นปีที่ 3",
+        welcomeMessage: `Meet me where the leaves turn gold.🍁
+
+Welcome to house Autumn ดีใจที่ทุกคนได้มีโอกาสเข้ามาเป็นส่วนหนึ่งของบ้านหลังนี้ หวังว่าที่นี่จะเป็นมากกว่าบ้าน เป็น Safe Space ที่อบอุ่นและเต็มไปด้วยรอยยิ้ม House Autumn พร้อมเปิดโอกาสให้ทุกคนlgbtqai+ได้เป็นตัวเอง ค้นพบศักยภาพในแบบของตัวเอง เพราะเชื่อว่า Everyone has their own shine. และทุกคนคือส่วนสำคัญที่จะช่วยกันเติมเต็มบ้านหลังนี้ให้เป็นพื้นที่ที่เต็มไปด้วยความอบอุ่น มิตรภาพ โอกาส และความทรงจำที่ดีไปด้วยกัน Let’s enjoy this journey together. เตรียมตัวให้พร้อมกับกิจกรรมสนุกๆโซ๊ะๆจึ้งๆ and many more surprises await! ✨
+
+Stay cozy. Stay golden. Stay Autumn.
+Maebaan Autumn.`
+      },
+      "Winter": {
+        title: "นักรบแห่งการขับเคลื่อน",
+        quote: "“ความหนาวเหน็บและอุปสรรค ไม่อาจหยุดยั้งผู้ที่ขับเคลื่อนด้วยการลงมือทำ”",
+        personality: `ดั่งพายุหิมะที่เคลื่อนที่เร็ว เด็ดขาด และทรงพลัง คุณคือตัวแทนของ "การลงมือทำและความกล้าหาญ" คุณไม่ชอบการรอคอยหรือความคลุมเครือ เมื่อมีปัญหา คุณพร้อมพุ่งชนและแก้ไขสถานการณ์ตรงหน้าทันที คุณสื่อสารตรงไปตรงมา เน้นผลลัพธ์ที่จับต้องได้ และเป็นแรงกระตุ้นชั้นยอดที่พาตัวเองและกลุ่มก้าวไปข้างหน้าอย่างไม่หยุดยั้ง`,
+        animal: "เสือดาวหิมะ (Snow Leopard) นักล่าแห่งขุนเขาที่สง่างามและโดดเดี่ยว ทนทานต่อความหนาวเหน็บ สะท้อนถึงความแข็งแกร่ง ความเด็ดเดี่ยว และความกล้าหาญที่จะฝ่าฟันอุปสรรคเพียงลำพังเพื่อเป้าหมายที่ยิ่งใหญ่",
+        leader: "ปริ้นซ์ สาขาเทคนิคการแพทย์ คณะสหเวชศาสตร์ ชั้นปีที่ 3",
+        welcomeMessage: `“ ในวันที่ลมหนาวพัดมา การได้เจอทุกคนคือสิ่งที่ดีที่สุด“
+
+✨ขอต้อนรับผู้มาเยือนและสมาชิกใหม่ทุกท่าน เข้าสู่ฤดูกาลแห่งความสุขในดินแดนแห่งเกล็ดหิมะและสายลมหนาว
+
+House Winter 🩵หลังนี้พร้อมจะเปิดประตูต้อนรับทุกคนด้วยความตื่นเต้นยินดีเป็นที่สุด การเดินทางครั้งใหม่กำลังจะเริ่มต้นขึ้นภายใต้ท้องฟ้าฤดูหนาวที่เต็มไปด้วยเกล็ดหิมะระยิบระยับ เตรียมตัวให้พร้อมสำหรับมิตรภาพ ความสนุกสนาน และเรื่องราวดีๆ ที่เรากำลังจะเขียนร่วมกันในHouseหลังนี้ มาร่วมทำให้ฤดูหนาวปีนี้เป็นปีที่น่าจดจำที่สุดไปด้วยกันนะ 
+
+เข้ามาอย่าลืมทักทายเจ้าลีโอนะ น้องเป็นเสือดาวหิมะ ประจำHouseเรา เเล้วก็ระวังอย่าไปเหยียบหางเจ้าลีโอด้วยล่ะ!! หางน้องยาวมากๆ โดนกัดทีน่าจะรักษากันนานนะ
+
+
+                               พ่อบ้านWinter❄️`
+      }
+    };
+
+
+
+    const subtextRotation = [
+      "กำลังคัดกรองเจตคติส่วนบุคคล...",
+      "กำลังวิเคราะห์ฐานข้อมูลสโมสร...",
+      "กำลังประมวลผลธาตุและทิศทางพลังงาน...",
+      "จับคู่สายใยสัมพันธ์กับ House สำเร็จ..."
+    ];
+
+    let currentStep = 0;
+    let studentPayload = null;
+    let activeHouseMenu = "";
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebarMenu');
+      const overlay = document.getElementById('sidebarOverlay');
+
+      if(sidebar.classList.contains('-translate-x-full')) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+        setTimeout(() => overlay.classList.add('opacity-100'), 10);
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.remove('opacity-100');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    function navigateTo(page, targetHouse = "") {
+      toggleSidebar();
+
+      document.getElementById('entryPage').classList.add('hidden');
+      document.getElementById('quizPage').classList.add('hidden');
+      document.getElementById('loadingPage').classList.add('hidden');
+      document.getElementById('resultPage').classList.add('hidden');
+      document.getElementById('houseLoginPage').classList.add('hidden');
+
+      if (page === 'home') {
+        currentStep = 0;
+        document.getElementById('studentId').value = "";
+        document.getElementById('entryError').classList.add('hidden');
+        document.getElementById('entryPage').classList.remove('hidden');
+        document.getElementById('entryPage').classList.add('fade-in');
+      } else if (page === 'house-login') {
+        activeHouseMenu = targetHouse;
+        document.getElementById('targetHouseTitle').innerText = targetHouse;
+        document.getElementById('houseStudentId').value = "";
+        document.getElementById('houseLoginError').classList.add('hidden');
+        document.getElementById('houseLoginPage').classList.remove('hidden');
+        document.getElementById('houseLoginPage').classList.add('fade-in');
+      }
+    }
+
+    function transitionToEntry() {
+      const splash = document.getElementById('splashPage');
+      splash.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        navigateTo('home');
+      }, 700);
+    }
+
+    function startAssessment() {
+      const idInput = document.getElementById('studentId').value.trim();
+      const errorBox = document.getElementById('entryError');
+
+      if (idInput.length !== 10) {
+        errorBox.innerText = "โปรดกรอกรหัสนิสิตให้ครบถ้วน 10 หลัก";
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      
+      errorBox.classList.add('hidden');
+      document.getElementById('beginBtn').disabled = true;
+      document.getElementById('beginBtn').innerText = "กำลังเข้าสู่ระบบการประเมิน...";
+
+      fetch(`${webAppUrl}?studentId=${idInput}`)
+        .then(response => response.json())
+        .then(res => {
+          if (res.success) {
+            studentPayload = res;
+            document.getElementById('entryPage').classList.add('fade-out');
+            setTimeout(() => {
+              document.getElementById('entryPage').classList.add('hidden');
+              document.getElementById('quizPage').classList.remove('hidden');
+              document.getElementById('quizPage').classList.add('fade-in');
+              renderQuestion();
+            }, 400);
+          } else {
+            resetBeginBtn();
+            errorBox.innerText = "ไม่พบรหัสนิสิตนี้ในระบบการคัดเลือก โปรดตรวจสอบอีกครั้ง";
+            errorBox.classList.remove('hidden');
+          }
+        })
+        .catch(error => {
+          resetBeginBtn();
+          errorBox.innerText = "เกิดข้อผิดพลาดในการเชื่อมต่อระบบ กรุณาลองใหม่อีกครั้ง";
+          errorBox.classList.remove('hidden');
+        });
+    }
+
+    function resetBeginBtn() {
+      const btn = document.getElementById('beginBtn');
+      btn.disabled = false;
+      btn.innerText = "เริ่มการประเมิน";
+    }
+
+
+    function verifyHouseLogin() {
+      const idInput = document.getElementById('houseStudentId').value.trim();
+      const errorBox = document.getElementById('houseLoginError');
+      const btn = document.getElementById('houseLoginBtn');
+
+      if (idInput.length !== 10) {
+        errorBox.innerText = "โปรดกรอกรหัสนิสิตให้ครบ 10 หลักก่อนครับ";
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerText = "กำลังตรวจสอบสิทธิ์สมาชิกกลุ่ม...";
+
+      fetch(`${webAppUrl}?studentId=${idInput}`)
+        .then(response => response.json())
+        .then(res => {
+          btn.disabled = false;
+          btn.innerText = "ตรวจสอบสิทธิ์และเข้าสู่บ้าน";
+          
+          if (res.success) {
+            // FIX: แปลงทั้งสองฝั่งให้เป็นตัวพิมพ์เล็กทั้งหมดก่อนเทียบกัน
+            const assignedHouse = res.house ? res.house.trim().toLowerCase() : "summer";
+            const targetHouse = activeHouseMenu.trim().toLowerCase();
+            
+            if (assignedHouse === targetHouse) {
+              studentPayload = res;
+              document.getElementById('houseLoginPage').classList.add('fade-out');
+              setTimeout(() => {
+                document.getElementById('houseLoginPage').classList.add('hidden');
+                revealFinalResult();
+              }, 400);
+            } else {
+              errorBox.innerText = `ขออภัย รหัสนิสิตนี้ไม่ได้รับสิทธิ์เข้า HOUSE ${activeHouseMenu}`;
+              errorBox.classList.remove('hidden');
+            }
+          } else {
+            errorBox.innerText = "ไม่พบข้อมูลรหัสนิสิตนี้ในระบบข้อมูลกลาง";
+            errorBox.classList.remove('hidden');
+          }
+        })
+        .catch(error => {
+          btn.disabled = false;
+          btn.innerText = "ตรวจสอบสิทธิ์และเข้าสู่บ้าน";
+          errorBox.innerText = "ระบบขัดข้องชั่วคราว ไม่สามารถดึงฐานข้อมูลมาเช็กได้";
+          errorBox.classList.remove('hidden');
+        });
+    }
+
+    function renderQuestion() {
+      if (currentStep >= 10) {
+        startSystemLoading();
+        return;
+      }
+      document.getElementById('questionHeader').innerText = `คำถามที่ ${String(currentStep + 1).padStart(2, '0')} / 10`;
+      const qBox = quizData[currentStep];
+      document.getElementById('questionText').innerText = qBox.q;
+      
+      const optionsBox = document.getElementById('optionsContainer');
+      optionsBox.innerHTML = '';
+
+      qBox.a.forEach((option) => {
+        const btn = document.createElement('button');
+        btn.className = "option-btn w-full text-left bg-white border border-slate-200/80 text-xs text-slate-600 px-5 py-4 rounded-2xl font-medium shadow-sm";
+        btn.innerText = option;
+        btn.onclick = () => {
+          btn.className = "w-full text-left bg-purple-600 text-white border border-purple-600 text-xs px-5 py-4 rounded-2xl font-medium transition shadow-md";
+          document.getElementById('nextBtn').innerText = "ต่อไป";
+          document.getElementById('nextBtn').className = "text-purple-600 font-bold cursor-pointer";
+          setTimeout(() => {
+            currentStep++;
+            document.getElementById('quizProgress').style.width = `${(currentStep / 10) * 100}%`;
+            document.getElementById('nextBtn').innerText = "รอการตอบกลับ…";
+            document.getElementById('nextBtn').className = "text-purple-400 font-semibold cursor-not-allowed";
+            renderQuestion();
+          }, 300);
+        };
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function startSystemLoading() {
+      document.getElementById('quizPage').classList.add('fade-out');
+
+      setTimeout(() => {
+        document.getElementById('quizPage').classList.add('hidden');
+        const loading = document.getElementById('loadingPage');
+        loading.classList.remove('hidden');
+        loading.classList.add('fade-in');
+
+        let progress = 0;
+        const progressBar = document.getElementById('progressBarState');
+        const subLoadingText = document.getElementById('subLoadingText');
+        
+        const interval = setInterval(() => {
+          progress += 4;
+          if (progress > 100) progress = 100;
+
+          const totalBars = 14;
+          const filledBars = Math.round((progress / 100) * totalBars);
+          const emptyBars = totalBars - filledBars;
+          progressBar.innerText = `[${'█'.repeat(filledBars)}${'░'.repeat(emptyBars)}] ${progress}%`;
+
+          if (progress >= 24 && progress < 48) subLoadingText.innerText = subtextRotation[0];
+          if (progress >= 48 && progress < 72) subLoadingText.innerText = subtextRotation[1];
+          if (progress >= 72 && progress < 92) subLoadingText.innerText = subtextRotation[2];
+          if (progress >= 92 && progress < 100) subLoadingText.innerText = subtextRotation[3];
+
+          if (progress >= 100) {
+            clearInterval(interval);
+            document.getElementById('systemLine1').innerText = "Your profile has been matched.";
+            document.getElementById('systemLine1').className = "text-indigo-600 font-semibold";
+            document.getElementById('systemLine2').classList.remove('opacity-0');
+            setTimeout(() => {
+              revealFinalResult();
+            }, 1500);
+          }
+        }, 100);
+      }, 400);
+    }
+
+        function revealFinalResult() {
+      document.getElementById('loadingPage').classList.add('hidden');
+      const result = document.getElementById('resultPage');
+      result.classList.remove('hidden');
+      result.classList.add('fade-in');
+
+      document.getElementById('resName').innerText = studentPayload.name;
+      document.getElementById('resStudentId').innerText = studentPayload.studentId;
+      document.getElementById('resMajor').innerText = studentPayload.major;
+      
+      let mainHouse = "Summer";
+      if (studentPayload.house) {
+        // FIX: ปรับรูปแบบคำให้ตัวแรกเป็นพิมพ์ใหญ่ ตัวต่อไปพิมพ์เล็ก (เช่น Spring) เพื่อให้ดึงข้อมูลสัตว์เลี้ยงได้ตรงกัน
+        let h = studentPayload.house.trim().toLowerCase();
+        mainHouse = h.charAt(0).toUpperCase() + h.slice(1);
+        if(!houseDetails[mainHouse]) mainHouse = "Summer";
+      }
+
+      document.getElementById('resHouse').innerText = mainHouse;
+      document.getElementById('resSubHouse').innerText = studentPayload.subHouse || "-";
+      
+      const detail = houseDetails[mainHouse];
+      document.getElementById('resanimalTitle').innerText = detail.title;
+      document.getElementById('resQuote').innerText = `“${detail.quote.replace(/[“”"“]/g, '')}”`;
+      document.getElementById('resanimalDesc').innerText = detail.animal;
+            // ส่วนที่ดึงรูปจาก Google Drive มาแสดง
+
+     
+          // 1. ซ่อนโลโก้ทุกบ้านก่อน
+      document.getElementById('logo-Spring').classList.add('hidden');
+      document.getElementById('logo-Summer').classList.add('hidden');
+      document.getElementById('logo-Autumn').classList.add('hidden');
+      document.getElementById('logo-Winter').classList.add('hidden');
+      
+      // 2. เปิดโชว์เฉพาะโลโก้ของบ้านที่ได้
+      const activeLogo = document.getElementById(`logo-${mainHouse}`);
+      if (activeLogo) {
+        activeLogo.classList.remove('hidden');
+      }
+      document.getElementById('info-logo-Spring').classList.add('hidden');
+      document.getElementById('info-logo-Summer').classList.add('hidden');
+      document.getElementById('info-logo-Autumn').classList.add('hidden');
+      document.getElementById('info-logo-Winter').classList.add('hidden');
+      
+      // 2. เปิดโชว์เฉพาะโลโก้ของบ้านที่ได้
+      const activeInfologo = document.getElementById(`info-logo-${mainHouse}`);
+      if (activeLogo) {
+        activeInfologo.classList.remove('hidden');
+      }
+      const houseLinks = {
+  "Spring": "https://www.instagram.com/housespring.ahscu?igsh=ZHZ0Ym9ueWw3cG1n",
+  "Summer": "https://www.instagram.com/housesummer.ahscu?igsh=MXVmZWNka2c0bm1leQ==",
+  "Autumn": "https://www.instagram.com/houseautumn.ahscu?igsh=NDQydXIzbWxndHh2",
+  "Winter": "https://www.instagram.com/housewinter.ahscu?igsh=MWRkYWthMzRoNWhlbQ=="
+};
+document.getElementById('infoHouseName').innerText = mainHouse;
+document.getElementById('infoHouseIG').innerText = `house${mainHouse.toLowerCase()}.ahscu`;
+const igLinkElement = document.getElementById('infoHouseIGLink');
+if (igLinkElement && houseLinks[mainHouse]) {
+  igLinkElement.href = houseLinks[mainHouse];
+}
+
+const subHouseData = {
+  "Spring": ["Peony", "Rose", "Iris"],
+  "Summer": ["Sea", "Sand", "Sun"],
+  "Autumn": ["Momiji", "Hitori", "Pinao"],
+  "Winter": ["Snow", "Fur", "Aspen"]
+};
+
+// ดึงตัว Container กล่องบ้านย่อยมาล้างค่าเก่าออกก่อน
+const subHouseContainer = document.getElementById('infoSubHousesContainer');
+subHouseContainer.innerHTML = ''; 
+
+// ดึงรายชื่อบ้านย่อยเฉพาะของบ้านตัวเองออกมา
+const mySubHouses = subHouseData[mainHouse] || [];
+
+// ลูปเพื่อสร้างป้ายชื่อทีละบ้านย่อยเข้าไปในกล่อง
+mySubHouses.forEach(subName => {
+  const badge = document.createElement('span');
+  // ใส่สไตล์ให้ป้ายชื่อเป็นสไตล์มินิมอลสีขาว ขอบม่วงอ่อน เข้ากับธีมเว็บ
+  badge.className = "px-3 py-1.5 bg-white border border-purple-100 rounded-xl text-xs font-semibold text-slate-700 shadow-sm";
+  badge.innerText = `🏡 ${subName}`;
+  
+  // พ่นลงไปใน HTML
+  subHouseContainer.appendChild(badge);
+});
+
+document.getElementById('infoanimalDesc').innerText = detail.animal;
+ // 1. ซ่อนรูป leader ของทุกบ้านก่อนเพื่อความชัวร์
+document.getElementById('leader-Spring').classList.add('hidden');
+document.getElementById('leader-Summer').classList.add('hidden');
+document.getElementById('leader-Autumn').classList.add('hidden');
+document.getElementById('leader-Winter').classList.add('hidden');
+      
+// 2. เปิดโชว์เฉพาะรูป leader ของบ้านที่ได้
+const activeLeader = document.getElementById(`leader-${mainHouse}`);
+if (activeLeader) {
+  activeLeader.classList.remove('hidden');
+}
+
+         // 1. ซ่อนโลโก้ทุกบ้านก่อน
+      document.getElementById('qr-Spring').classList.add('hidden');
+      document.getElementById('qr-Summer').classList.add('hidden');
+      document.getElementById('qr-Autumn').classList.add('hidden');
+      document.getElementById('qr-Winter').classList.add('hidden');
+      
+      // 2. เปิดโชว์เฉพาะโลโก้ของบ้านที่ได้
+      const activeQr = document.getElementById(`qr-${mainHouse}`);
+      if (activeQr) {
+        activeQr.classList.remove('hidden');
+      }
+
+      document.getElementById('tabHouseDescription').innerText = detail.personality;
+document.getElementById('tabLeaderHouseDisplay').innerText = `HOUSE ${mainHouse}`; 
+      document.getElementById('tabHouseDescriptionInfo').innerText = detail.personality; 
+      document.getElementById('tabLeaderName').innerText = detail.leader;
+      document.getElementById('tabLeaderWelcome').innerText = detail.welcomeMessage;
+      switchTab('personal');
+    }
+
+
+    // ฟังก์ชันการทำสลับหน้าจอ Tab สวยๆ ลื่นๆ
+    function switchTab(tabName) {
+      const tabs = ['personal', 'house', 'leader', 'qrcode'];
+      tabs.forEach(t => {
+        document.getElementById(`content-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).classList.remove('tab-active');
+      });
+      document.getElementById(`content-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-${tabName}`).classList.add('tab-active');
+    }
+
+  </script>
+</body>
+</html>
